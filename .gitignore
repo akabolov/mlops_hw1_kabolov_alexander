@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# DVC
+/data/raw/
+/data/processed/
+/models/
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Artifacts
+artifacts/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Metrics (tracked by DVC)
+metrics.json
