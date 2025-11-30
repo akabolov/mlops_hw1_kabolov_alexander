@@ -1,0 +1,56 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/wine.csv
+      hash: md5
+      md5: dbc35429158ece96fa353185cf9b266d
+      size: 12262
+    - path: src/prepare.py
+      hash: md5
+      md5: acae5c3ac3a28f1f0a1ff18e88aa34a8
+      size: 2499
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.split_ratio: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a69f72572d8dbebb36abd2de077606d4
+      size: 2616
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 91e99a454f9bc1225e14eef4d04c3c2f
+      size: 9824
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: a69f72572d8dbebb36abd2de077606d4
+      size: 2616
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 91e99a454f9bc1225e14eef4d04c3c2f
+      size: 9824
+    - path: src/train.py
+      hash: md5
+      md5: 4751768d8f01c73089f4cde1a3fb9855
+      size: 6960
+    params:
+      params.yaml:
+        train.max_depth: 10
+        train.model_type: RandomForest
+        train.n_estimators: 100
+        train.random_state: 42
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 827ead021c2b209bf44dcc8657c91ba3
+      size: 77
+    - path: models/model.pkl
+      hash: md5
+      md5: 6818c0bc979b985c8d1ac1253b9ab32a
+      size: 201944
